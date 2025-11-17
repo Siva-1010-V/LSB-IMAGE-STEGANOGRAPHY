@@ -1,0 +1,46 @@
+Project Name : LSB IMAGE STEGANOGRAPHY
+
+Name         : Siva V
+
+Description:
+            --> This project aims to securely hide information inside digital images using the Least Significant Bit (LSB) 
+            method. Steganography is a technique that conceals secret data within a cover file so that its presence is not
+            easily noticed. In this work, a BMP image is used as the carrier to embed a text file or message.
+
+            --> The encoding process alters the least significant bits of the image pixels to insert hidden data without 
+            changing the image’s appearance. The decoding process then extracts the secret message from the encoded image.
+
+            --> This project showcases how bit-level operations and file handling in C can be used to achieve secure and
+             invisible data transmission.
+
+Encoding Algorithm:
+            --> Read and validate the source BMP image and secret file.
+            --> Calculate image capacity to ensure it can store the secret data.
+            --> Magic string for verification during decoding.
+            --> Store file extension, file size, and secret data bits in the image using LSB modification.
+            --> Save the stego image as a new file.
+
+Decoding Algorithm:
+            --> Read the stego image.
+            --> Extract and verify the magic string.
+            --> Retrieve file extension and size.
+            --> Reconstruct the hidden file from embedded bits.
+            --> Save the extracted secret message.
+
+Key Features:
+            --> Hides confidential text or files inside image pixels.
+            --> Extracts hidden data without affecting image quality.
+            --> Simple command-line based encoding and decoding operations.
+            --> Ensures secrecy while maintaining the visual integrity of the image.
+
+Technologies Used:
+
+            --> Language: C Programming
+            --> Core Concepts: File Handling, Bit Manipulation, Data Hiding
+            --> Image Format: Bitmap (.bmp)
+            --> Text format : (.txt), (.c) , (.sh)
+
+compiler used : GCC compiler            
+
+For Encoding Pass the parameter : ./a.out -e beautiful.bmp secret.txt default.bmp
+For Encoding Pass the parameter : ./a.out -d default.bmp output.txt 
